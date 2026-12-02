@@ -15,9 +15,10 @@ Ese ejecutable suelto no tiene config.ini a su lado y mostrara el error
 ANTES DE INICIAR
 - Windows 10 u 11 de 64 bits.
 - MySQL Server 8.0 debe estar instalado y encendido.
-- La base de datos mining_casava debe estar creada.
-- Deben haberse ejecutado los scripts SQL A01, A02, A03, A04, A05 y A06,
-  en ese orden. Se encuentran en la carpeta sql del repositorio.
+- La base de datos debe estar instalada. Haga doble clic en instalar_bd.bat
+  (carpeta sql del repositorio, o SCRIPTS_MEJORADOS_GREAPP.zip del Release).
+  Ese archivo ejecuta los scripts A01 a A06 en orden y pide la clave de root
+  de MySQL. Debe terminar con el mensaje "LISTO". Se hace una sola vez.
 
 ARCHIVOS QUE DEBEN ESTAR JUNTOS
 - MiningCasavaGRE.exe
@@ -29,24 +30,33 @@ No mueva el .exe a otra carpeta ni lo ejecute desde dentro del ZIP.
 
 CONFIGURACION
 Abra config.ini con el Bloc de notas y revise:
-- host: servidor MySQL (normalmente localhost si está en el mismo equipo).
+- host: servidor MySQL (normalmente localhost si esta en el mismo equipo).
 - port: puerto de MySQL (normalmente 3306).
 - database: nombre de la base de datos (mining_casava).
-- claves: deben coincidir con las cuentas configuradas en MySQL mediante A06.
+- claves: deben coincidir con las cuentas creadas en MySQL por A06
+  (por defecto son las de practica; no hace falta cambiarlas).
 
 Si falta config.ini:
 1. Copie config.ini.example.
 2. Pegue la copia en la misma carpeta del .exe.
 3. Renombre la copia como config.ini.
 4. Revise que no haya quedado como config.ini.txt.
-5. Complete los datos de conexión y guarde.
+5. Complete los datos de conexion y guarde.
+
+USUARIOS DE PRUEBA (ingrese con uno de ellos)
+  admin     / Adm#2026   (administrador)
+  gestor1   / Ges#2026   (gestor)
+  empleado1 / Emp#2026   (empleado)
+  externo1  / Ext#2026   (externo)
 
 SI ALGO FALLA
 - "No se encontro config.ini": ejecute el .exe de esta carpeta y compruebe
   que config.ini este junto a el.
-- "No se pudo conectar con MySQL": encienda MySQL Server y revise host,
+- "La base de datos no existe" o "MySQL rechazo la cuenta": falta instalar la
+  base de datos. Ejecute instalar_bd.bat (ver ANTES DE INICIAR).
+- "No se pudo conectar con MySQL": encienda el servicio MySQL80 y revise host,
   puerto, nombre de base de datos y credenciales.
-- Windows muestra "Windows protegio su PC": puede aparecer porque el
-  ejecutable no esta firmado digitalmente. Ejecute solo si confia en el
-  origen del archivo.
+- Windows muestra "Windows protegio su PC": pulse "Mas informacion" y luego
+  "Ejecutar de todas formas". El programa no esta firmado digitalmente; es
+  normal en proyectos academicos. Ejecute solo si confia en el origen.
 - Revise el registro de errores en logs\app.log, si la carpeta de logs existe.
