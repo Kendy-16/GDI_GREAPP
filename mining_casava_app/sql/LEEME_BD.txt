@@ -9,7 +9,12 @@ INSTALACION AUTOMATICA (recomendada)
 6. Abra MiningCasavaGRE.exe (carpeta MiningCasavaGRE_v1.0, junto a config.ini).
 
 El instalador ejecuta A01 a A06 en orden y comprueba el resultado:
-13 tablas, 40 procedimientos, 41 triggers, 602 guias y 5 cuentas de MySQL.
+13 tablas (10 del modelo + 3 de auditoria y seguridad), 40 procedimientos,
+41 triggers, 602 guias y 5 cuentas de MySQL (app_login, u_externo, u_empleado,
+u_gestor, u_admin).
+
+A02 carga 7 usuarios de la aplicacion; los de prueba son 4, uno por rol:
+admin / Adm#2026, gestor1 / Ges#2026, empleado1 / Emp#2026, externo1 / Ext#2026.
 
 ATENCION: A01 borra la base mining_casava si ya existe. El instalador avisa
 y pide confirmacion antes de continuar.
