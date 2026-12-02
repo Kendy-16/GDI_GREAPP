@@ -16,7 +16,8 @@ ANTES DE INICIAR
 - Windows 10 u 11 de 64 bits.
 - MySQL Server 8.0 debe estar instalado y encendido.
 - La base de datos debe estar instalada. Haga doble clic en instalar_bd.bat
-  (carpeta sql del repositorio, o SCRIPTS_MEJORADOS_GREAPP.zip del Release).
+  (carpeta sql del repositorio, o SCRIPTS_MEJORADOS_GREAPP.zip del Release
+  cuando este publicado).
   Ese archivo ejecuta los scripts A01 a A06 en orden y pide la clave de root
   de MySQL. Debe terminar con el mensaje "LISTO". Se hace una sola vez.
 
@@ -43,7 +44,7 @@ Si falta config.ini:
 4. Revise que no haya quedado como config.ini.txt.
 5. Complete los datos de conexion y guarde.
 
-USUARIOS DE PRUEBA (ingrese con uno de ellos)
+USUARIOS DE PRUEBA (A02 carga 7 usuarios; estos 4 son los de prueba, uno por rol)
   admin     / Adm#2026   (administrador)
   gestor1   / Ges#2026   (gestor)
   empleado1 / Emp#2026   (empleado)
@@ -56,7 +57,15 @@ SI ALGO FALLA
   base de datos. Ejecute instalar_bd.bat (ver ANTES DE INICIAR).
 - "No se pudo conectar con MySQL": encienda el servicio MySQL80 y revise host,
   puerto, nombre de base de datos y credenciales.
-- Windows muestra "Windows protegio su PC": pulse "Mas informacion" y luego
-  "Ejecutar de todas formas". El programa no esta firmado digitalmente; es
-  normal en proyectos academicos. Ejecute solo si confia en el origen.
+- Windows muestra "Windows protegio su PC" (SmartScreen): pulse "Mas
+  informacion" y luego "Ejecutar de todas formas". El programa no esta
+  firmado digitalmente; es normal en proyectos academicos.
+- Windows 11 bloquea el programa y NO aparece "Ejecutar de todas formas":
+  puede ser Smart App Control. Se desactiva en Seguridad de Windows >
+  Control de aplicaciones y del navegador > Smart App Control. Antes revise
+  la documentacion de Microsoft: en algunas versiones no se puede volver a
+  activar sin reinstalar Windows. Alternativa: ejecutar desde el codigo
+  fuente (python main.py), ver README.md.
+- Algunos antivirus pueden marcar el .exe por error (falso positivo).
+  Ejecute solo si confia en el origen.
 - Revise el registro de errores en logs\app.log, si la carpeta de logs existe.
