@@ -25,7 +25,7 @@ mining_casava_app/
 
 ## 3. Preparar MySQL (instalación automática de la base de datos)
 
-Verifica que MySQL Server esté iniciado. Luego, en la carpeta `sql/`, haz doble clic en `instalar_bd.bat`: ejecuta los scripts `A01` a `A06` en orden, te pide la clave de root, avisa antes de borrar una base existente y comprueba el resultado final (`13,40,41,602,5`). El archivo debe estar en la misma carpeta que los seis scripts.
+Verifica que MySQL Server esté iniciado. Luego, en la carpeta `sql/`, haz doble clic en `instalar_bd.bat`: ejecuta los scripts `A01` a `A06` en orden, te pide la clave de root, avisa antes de borrar una base existente y comprueba el resultado final (`13,40,41,602,5` = 13 tablas [10 del modelo + 3 de auditoría y seguridad], 40 procedimientos, 41 triggers, 602 guías y 5 cuentas de MySQL). El archivo debe estar en la misma carpeta que los seis scripts.
 
 Alternativa manual: en MySQL Workbench ejecuta completos `A01`, `A02`, `A03`, `A04`, `A05` y `A06`, en ese orden, con el usuario root.
 
@@ -69,7 +69,18 @@ El programa busca `config.ini` junto al ejecutable. Si aparece el mensaje **«No
 3. El nombre es exactamente `config.ini`, no `config.ini.txt`.
 4. El archivo contiene los datos correctos para conectarse a tu servidor MySQL.
 
-## 7. Pruebas
+## 7. Si Windows bloquea el programa
+
+El `.exe` no está firmado digitalmente. Según el caso:
+
+- **SmartScreen** ("Windows protegió su PC"): pulsa **Más información → Ejecutar de todas formas**.
+- **Smart App Control** (Windows 11): puede bloquear el programa **sin ofrecer** la opción de ejecutarlo. Se desactiva en *Seguridad de Windows → Control de aplicaciones y del navegador → Smart App Control*. Antes de hacerlo, revisa la documentación de Microsoft: en algunas versiones no se puede volver a activar sin reinstalar Windows.
+- **Alternativa sin tocar la configuración de Windows:** ejecutar desde el código fuente (`python main.py`, ver sección 4).
+- Algunos antivirus pueden marcar el `.exe` por error (falso positivo). Ejecútalo solo si confías en el origen.
+
+Usuarios de prueba: A02 carga 7 usuarios de la aplicación; los de prueba son `admin`, `gestor1`, `empleado1` y `externo1` (uno por rol).
+
+## 8. Pruebas
 
 Para ejecutar las pruebas automáticas desde el código fuente:
 
@@ -79,7 +90,7 @@ python tests/ejecutar_pruebas.py
 
 Los resultados se guardan en `evidencias/pruebas/`.
 
-## 8. Generar el ejecutable
+## 9. Generar el ejecutable
 
 Ejecuta `construir_exe.bat`. El paquete distribuible se genera en `dist\MiningCasavaGRE_v1.0\` y se comprime como `dist\MiningCasavaGRE_v1.0.zip`.
 
