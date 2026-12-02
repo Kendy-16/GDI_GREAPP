@@ -51,7 +51,7 @@ El `.exe` no está firmado digitalmente. Según el caso:
 Este paso se hace **una sola vez por equipo y antes de abrir el aplicativo**. Se ejecuta con un solo archivo:
 
 1. Asegúrate de que el servicio **MySQL80** esté encendido.
-2. Abre la carpeta `mining_casava_app/sql/` (o, cuando esté publicado, extrae `SCRIPTS_MEJORADOS_GREAPP.zip` del Release). El archivo `instalar_bd.bat` debe quedar **junto a los scripts A01–A06**.
+2. Abre la carpeta `mining_casava_app/sql/` (o extrae `DATABASE_GREAPP.zip` del Release). El archivo `instalar_bd.bat` debe quedar **junto a los scripts A01–A06**.
 3. Haz doble clic en `instalar_bd.bat` y escribe la clave del usuario **root** de MySQL cuando la pida (no se ve al escribir).
 4. Si la base `mining_casava` ya existe, el programa avisa que se borrará con todos sus datos y pide confirmación.
 5. Espera el mensaje **LISTO**. La comprobación final debe mostrar `13,40,41,602,5`: **13 tablas** (10 del modelo + 3 de auditoría y seguridad), **40 procedimientos**, **41 triggers**, **602 guías** y **5 cuentas de MySQL**.
