@@ -35,11 +35,30 @@ También puedes descargar `MiningCasavaGRE_v1.0.zip` desde la sección **Release
 
 - Windows 10 u 11 de 64 bits.
 - MySQL Server 8.0 instalado y en ejecución.
-- Base de datos `mining_casava` creada y configurada mediante los scripts SQL A01–A06, en ese orden.
+- Base de datos `mining_casava` instalada con `instalar_bd.bat`, que ejecuta los scripts SQL A01–A06 en orden.
 
-## Preparar la base de datos
+## Preparar la base de datos (automático)
 
-Abre MySQL Workbench y ejecuta los scripts `A01` → `A02` → `A03` → `A04` → `A05` → `A06`. Los scripts se encuentran en el repositorio y en `mining_casava_app/sql/`.
+Este paso se hace **una sola vez por equipo y antes de abrir el aplicativo**. Se ejecuta con un solo archivo:
+
+1. Asegúrate de que el servicio **MySQL80** esté encendido.
+2. Abre la carpeta `mining_casava_app/sql/` (o extrae `SCRIPTS_MEJORADOS_GREAPP.zip` del Release). El archivo `instalar_bd.bat` debe quedar **junto a los scripts A01–A06**.
+3. Haz doble clic en `instalar_bd.bat` y escribe la clave del usuario **root** de MySQL cuando la pida (no se ve al escribir).
+4. Si la base `mining_casava` ya existe, el programa avisa que se borrará con todos sus datos y pide confirmación.
+5. Espera el mensaje **LISTO**. La comprobación final debe mostrar `13,40,41,602,5` (tablas, procedimientos, triggers, guías y cuentas de MySQL).
+
+El detalle queda en `instalacion_bd.log`. Si MySQL usa otro puerto, ejecuta `instalar_bd.bat 3307` desde una terminal.
+
+**Alternativa manual:** en MySQL Workbench, con el usuario root, ejecuta completos `A01` → `A02` → `A03` → `A04` → `A05` → `A06`. Las secciones de pruebas al final de A02 y A04 fallan a propósito y no hacen falta para instalar.
+
+### Usuarios de prueba (creados por A02)
+
+| Usuario | Clave | Rol |
+|---|---|---|
+| externo1 | Ext#2026 | Externo: reportes 01 y 07 |
+| empleado1 | Emp#2026 | Empleado: consulta de todo |
+| gestor1 | Ges#2026 | Gestor: alta, cambio y baja de registros |
+| admin | Adm#2026 | Administrador: todos los permisos, usuarios y auditoría |
 
 ## Configuración
 
@@ -55,7 +74,7 @@ Consulta [`mining_casava_app/README.md`](mining_casava_app/README.md) para insta
 
 - `mining_casava_app/`: código fuente, configuración de ejemplo, scripts SQL, pruebas y documentación.
 - `backups/`: respaldos de la base de datos.
-- `A01`–`A06`: scripts SQL de creación y configuración.
+- `mining_casava_app/sql/`: scripts SQL `A01`–`A06` e instalador automático `instalar_bd.bat`.
 
 ## Funcionalidades principales
 
