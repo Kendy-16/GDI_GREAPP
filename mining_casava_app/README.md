@@ -16,16 +16,18 @@ mining_casava_app/
 ├── prueba_conexion.py
 ├── construir_exe.bat
 ├── config.ini.example
-├── sql/
+├── sql/                  (scripts A01–A06 e instalar_bd.bat)
 ├── src/
 ├── tests/
 ├── evidencias/
 └── README.md
 ```
 
-## 3. Preparar MySQL
+## 3. Preparar MySQL (instalación automática de la base de datos)
 
-En MySQL Workbench, ejecuta los scripts SQL en este orden: `A01`, `A02`, `A03`, `A04`, `A05` y `A06`. Verifica que MySQL Server esté iniciado y que se haya creado la base de datos `mining_casava`.
+Verifica que MySQL Server esté iniciado. Luego, en la carpeta `sql/`, haz doble clic en `instalar_bd.bat`: ejecuta los scripts `A01` a `A06` en orden, te pide la clave de root, avisa antes de borrar una base existente y comprueba el resultado final (`13,40,41,602,5`). El archivo debe estar en la misma carpeta que los seis scripts.
+
+Alternativa manual: en MySQL Workbench ejecuta completos `A01`, `A02`, `A03`, `A04`, `A05` y `A06`, en ese orden, con el usuario root.
 
 ## 4. Ejecutar desde el código fuente
 
