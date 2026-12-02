@@ -117,22 +117,22 @@ FLUSH PRIVILEGES;
 SHOW GRANTS FOR 'app_login'@'localhost';
 SHOW GRANTS FOR 'u_externo'@'localhost' USING rol_externo;
 SHOW GRANTS FOR 'u_empleado'@'localhost' USING rol_empleado;
-SHOW GRANTS FOR 'u_gestor'@'localhost' USING rol_gestor, rol_empleado;
+SHOW GRANTS FOR 'u_gestor'@'localhost' USING rol_gestor;
 SHOW GRANTS FOR 'u_admin'@'localhost' USING rol_admin;
 
 SELECT User AS cuenta, Host FROM mysql.user
 WHERE User IN ('app_login','u_externo','u_empleado','u_gestor','u_admin');
 
 /* ---------- ARREGLO DE PERMISOS GESTOR ---------- */
-GRANT SELECT ON mining_casava.transportista         TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.vehiculo              TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.conductor             TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.producto              TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.guia_de_remision      TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.detalle_guia          TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.bien_transportado     TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.traslado              TO 'u_gestor'@'localhost';
-GRANT SELECT ON mining_casava.documento_relacionado TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.TRANSPORTISTA         TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.VEHICULO              TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.CONDUCTOR             TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.PRODUCTO              TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.GUIA_DE_REMISION      TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.DETALLE_GUIA          TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.BIEN_TRANSPORTADO     TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.TRASLADO              TO 'u_gestor'@'localhost';
+GRANT SELECT ON mining_casava.DOCUMENTO_RELACIONADO TO 'u_gestor'@'localhost';
 
 SHOW GRANTS FOR 'u_gestor'@'localhost';
 

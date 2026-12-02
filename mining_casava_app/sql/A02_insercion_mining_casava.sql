@@ -2959,6 +2959,8 @@ FROM (SELECT COUNT(*) AS total FROM GUIA_DE_REMISION) g;
 SELECT Id_usuario, Usuario, Rol, Estado, LEFT(Clave_hash, 16) AS hash_inicio FROM USUARIO_APP;
 
 
+-- @@FIN_INSTALACION@@ Lo que sigue son pruebas que DEBEN FALLAR: la instalacion automatica (instalar_bd.bat) no lo ejecuta.
+
 /* ---------- SECCION 9. PRUEBAS DE RESTRICCIONES (DEBEN FALLAR) ----------
    Ejecutar UNA POR UNA. Cada una tiene que dar error. */
 

@@ -400,6 +400,8 @@ ORDER BY EVENT_OBJECT_TABLE, ACTION_TIMING, EVENT_MANIPULATION;
 SELECT COUNT(*) AS total_triggers FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = 'mining_casava';
 
 
+-- @@FIN_INSTALACION@@ Lo que sigue son pruebas manuales (dejan filas en la auditoria): la instalacion automatica no lo ejecuta.
+
 /* ---------- PRUEBA DE TRAZABILIDAD (ejecutar por partes y capturar) ---------- */
 
 -- 1) Simular la sesion de un gestor

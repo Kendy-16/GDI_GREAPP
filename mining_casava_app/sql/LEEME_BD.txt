@@ -1,0 +1,25 @@
+MINING CASAVA GRE - SCRIPTS DE LA BASE DE DATOS (A01 a A06)
+
+INSTALACION AUTOMATICA (recomendada)
+1. Instale MySQL Server 8.0 y deje el servicio encendido (puerto 3306).
+2. Extraiga TODO el contenido de este ZIP en una carpeta.
+3. Haga doble clic en instalar_bd.bat.
+4. Escriba la clave del usuario root de MySQL cuando se la pida.
+5. Espere el mensaje "LISTO: la base de datos quedo instalada correctamente".
+6. Abra MiningCasavaGRE.exe (carpeta MiningCasavaGRE_v1.0, junto a config.ini).
+
+El instalador ejecuta A01 a A06 en orden y comprueba el resultado:
+13 tablas, 40 procedimientos, 41 triggers, 602 guias y 5 cuentas de MySQL.
+
+ATENCION: A01 borra la base mining_casava si ya existe. El instalador avisa
+y pide confirmacion antes de continuar.
+
+INSTALACION MANUAL (alternativa)
+Abra los scripts en MySQL Workbench y ejecute A01, A02, A03, A04, A05 y A06
+en ese orden, con el usuario root. Las secciones de PRUEBAS que estan al final
+de A02 y A04 fallan a proposito y no son necesarias para instalar.
+
+SI ALGO FALLA
+- "No se pudo conectar": encienda el servicio MySQL80 y revise la clave de root.
+- Si MySQL usa otro puerto:  instalar_bd.bat 3307
+- El detalle queda en instalacion_bd.log (misma carpeta).
